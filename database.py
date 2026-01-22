@@ -5,8 +5,15 @@ import sqlite3
 from datetime import datetime
 import config
 
+import os
+
 def get_connection():
     """Obtiene una conexión a la base de datos"""
+    # Asegurar que el directorio existe
+    db_dir = os.path.dirname(config.DATABASE_PATH)
+    if db_dir and not os.path.exists(db_dir):
+        os.makedirs(db_dir)
+        
     conn = sqlite3.connect(config.DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
